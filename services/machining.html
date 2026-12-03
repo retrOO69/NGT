@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Механообработка и инжиниринг — НГТ</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ---------- Токены (те же, что на главной) ---------- */
+:root {
+  --deep-navy:     #08192B;
+  --tech-blue:     #0066CC;
+  --steel:         #A3ADB7;
+  --ice-white:     #F5F7FA;
+  --electric-blue: #00BFFF;
+  --white:         #FFFFFF;
+  --graphite:      #344454;
+
+  --font-head: 'Manrope', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  --container: 1200px;
+  --gutter: 24px;
+  --radius: 12px;
+  --header-h: 72px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--graphite);
+  background: var(--ice-white);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 {
+  font-family: var(--font-head);
+  margin: 0 0 .5em;
+  line-height: 1.15;
+  color: var(--deep-navy);
+}
+h1 { font-weight: 800; font-size: clamp(2rem, 4.5vw, 3.2rem); text-transform: uppercase; letter-spacing: .02em; }
+h2 { font-weight: 700; font-size: clamp(1.6rem, 3vw, 2.2rem); text-transform: uppercase; letter-spacing: .03em; }
+h3 { font-weight: 600; font-size: 1.2rem; }
+p  { margin: 0 0 1em; }
+a  { color: var(--tech-blue); text-decoration: none; transition: color .2s; }
+a:hover { color: var(--electric-blue); }
+img { max-width: 100%; display: block; }
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ---------- Кнопки ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: .95rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: background .2s, color .2s, border-color .2s, transform .15s;
+}
+.btn--primary { background: var(--tech-blue); color: var(--white); }
+.btn--primary:hover { background: var(--electric-blue); color: var(--deep-navy); }
+.btn--outline { background: transparent; border-color: var(--white); color: var(--white); }
+.btn--outline:hover { background: var(--white); color: var(--deep-navy); }
+.btn--ghost { background: transparent; border-color: var(--tech-blue); color: var(--tech-blue); }
+.btn--ghost:hover { background: var(--tech-blue); color: var(--white); }
+
+/* ---------- Шапка (упрощённая, только лого + назад) ---------- */
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: var(--header-h);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  background: var(--ice-white);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(163,173,183,.18);
+}
+.header__inner {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0; padding: 0;
+  color: var(--white);
+}
+.logo__text {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 1.5rem;
+  letter-spacing: .04em;
+  line-height: 1;
+}
+.logo__tagline {
+  display: block;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: .65rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--steel);
+  margin-top: 4px;
+}
+.back-link {
+  margin-left: auto;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: .85rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--deep-navy);
+}
+.back-link:hover { color: var(--tech-blue); }
+
+/* ---------- Hero услуги ---------- */
+/* ============================================================
+   HERO УСЛУГИ — PNG-фон + фирменный оверлей
+   ============================================================ */
+.service-hero {
+  position: relative;
+  padding: calc(var(--header-h) + 96px) 0 96px;
+  color: var(--white);
+  overflow: hidden;
+  /* Базовый тёмный фон — на случай, пока PNG не загрузился */
+  background: var(--deep-navy);
+}
+
+/* Слой с картинкой и оверлеем */
+.service-hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.service-hero__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;          /* заполняет блок без искажений */
+  object-position: center;
+  /* Лёгкий «наезд» — как на главной */
+  transform: scale(1.06);
+  animation: heroZoom 20s ease-in-out infinite alternate;
+}
+
+@keyframes heroZoom {
+  from { transform: scale(1.06); }
+  to   { transform: scale(1.0);  }
+}
+
+/* Оверлей: тот же тон, что на главной */
+.service-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg,
+      rgba(8, 25, 43, .92) 0%,
+      rgba(8, 25, 43, .72) 45%,
+      rgba(8, 25, 43, .35) 100%),
+    radial-gradient(ellipse at 80% 30%,
+      rgba(0, 102, 204, .35) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Контент поверх */
+.service-hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Уважение к prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .service-hero__img {
+    animation: none;
+    transform: none;
+  }
+}
+.service-hero__inner {
+  position: relative;
+  z-index: 1;     /* левый край = край контейнера = край логотипа */
+}
+.breadcrumbs {
+  font-family: var(--font-head);
+  font-size: .75rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--steel);
+  margin-bottom: 20px;
+}
+.breadcrumbs a { color: var(--steel); }
+.breadcrumbs a:hover { color: var(--electric-blue); }
+.breadcrumbs span { color: var(--white); }
+.service-hero h1 { color: var(--white); margin-bottom: 20px; }
+.service-hero__lead {
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  color: var(--steel);
+  max-width: 680px;
+  margin-bottom: 36px;
+}
+.service-hero__actions { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 56px; }
+
+/* Ключевые цифры */
+.key-facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  border-top: 1px solid rgba(163,173,183,.25);
+  padding-top: 32px;
+}
+.key-fact__num {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  line-height: 1;
+  color: var(--electric-blue);
+  margin-bottom: 6px;
+}
+.key-fact__label {
+  font-size: .85rem;
+  color: var(--steel);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+@media (max-width: 640px) {
+  .key-facts { grid-template-columns: 1fr; gap: 20px; }
+}
+
+/* ---------- Секции ---------- */
+.section { padding: 96px 0; }
+.section--navy { background: var(--deep-navy); color: var(--ice-white); }
+.section--navy h2, .section--navy h3 { color: var(--white); }
+.section--navy p { color: var(--steel); }
+
+.section-head { max-width: 760px; margin-bottom: 48px; }
+.section-head p { color: var(--steel); }
+.section-head::after {
+  content: "";
+  display: block;
+  width: 64px; height: 4px;
+  margin-top: 16px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--tech-blue), var(--electric-blue), var(--steel));
+}
+
+/* ---------- Сетка карточек обработки ---------- */
+.grid { display: grid; gap: 24px; }
+.grid--3 { grid-template-columns: repeat(3, 1fr); }
+.grid--2 { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 1024px) { .grid--3 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px)  { .grid--3, .grid--2 { grid-template-columns: 1fr; } }
+
+/* Карточка технологии */
+.tech-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1px solid rgba(163,173,183,.35);
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+.tech-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(8,25,43,.12);
+  border-color: var(--electric-blue);
+}
+.tech-card__icon {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--tech-blue), var(--electric-blue));
+  display: grid;
+  place-items: center;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+.tech-card__icon svg { width: 24px; height: 24px; fill: currentColor; }
+.tech-card h3 { margin: 0; font-size: 1.1rem; }
+.tech-card p { margin: 0; font-size: .95rem; color: var(--graphite); }
+.tech-card__spec {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: .85rem;
+  color: var(--tech-blue);
+  letter-spacing: .02em;
+}
+
+/* ---------- Преимущества для заказчиков (на тёмном) ---------- */
+.adv-card {
+  padding: 28px;
+  border-radius: var(--radius);
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(163,173,183,.2);
+  transition: background .25s, border-color .25s;
+}
+.adv-card:hover { background: rgba(0,102,204,.12); border-color: var(--tech-blue); }
+.adv-card__num {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: .85rem;
+  letter-spacing: .12em;
+  color: var(--electric-blue);
+  margin-bottom: 12px;
+}
+.adv-card h3 { color: var(--white); margin: 0 0 8px; font-size: 1.05rem; }
+.adv-card p { margin: 0; color: var(--steel); font-size: .95rem; }
+
+/* ---------- CTA ---------- */
+.cta {
+  padding: 96px 0;
+  background:
+    linear-gradient(135deg, rgba(8,25,43,.95), rgba(0,102,204,.75)),
+    var(--deep-navy);
+  color: var(--white);
+  text-align: center;
+}
+.cta h2 { color: var(--white); }
+.cta p { color: var(--steel); max-width: 560px; margin-inline: auto; margin-bottom: 32px; }
+.cta__actions { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+
+/* ---------- Форма «Отправить чертёж» ---------- */
+.form-wrap {
+  max-width: 720px;
+  margin-inline: auto;
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 40px;
+  box-shadow: 0 24px 64px rgba(8,25,43,.25);
+  text-align: left;
+}
+.form-wrap h2 { color: var(--deep-navy); }
+.form-wrap p { color: var(--graphite); }
+.form { display: grid; gap: 16px; }
+.field { display: grid; gap: 6px; }
+.field label {
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: .8rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--deep-navy);
+}
+.field input,
+.field textarea {
+  font: inherit;
+  padding: 12px 14px;
+  border: 1.5px solid rgba(163,173,183,.6);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--graphite);
+  transition: border-color .2s, box-shadow .2s;
+}
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--tech-blue);
+  box-shadow: 0 0 0 3px rgba(0,102,204,.15);
+}
+.field textarea { resize: vertical; min-height: 100px; }
+.form__note { font-size: .8rem; color: var(--steel); margin: 0; }
+.form__file {
+  display: block;
+  padding: 14px;
+  border: 1.5px dashed rgba(163,173,183,.7);
+  border-radius: 8px;
+  font-size: .9rem;
+  color: var(--graphite);
+  cursor: pointer;
+}
+.form__file:hover { border-color: var(--tech-blue); }
+
+/* ---------- Футер ---------- */
+.footer {
+  background: var(--deep-navy);
+  color: var(--steel);
+  padding: 48px 0 32px;
+  position: relative;
+  font-size: .9rem;
+}
+.footer::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--tech-blue), var(--electric-blue), var(--steel), var(--tech-blue));
+  background-size: 200% 100%;
+  animation: ribbonMove 12s linear infinite;
+}
+@keyframes ribbonMove {
+  from { background-position: 0 0; }
+  to   { background-position: 200% 0; }
+}
+.footer__bottom {
+  display: flex; flex-wrap: wrap;
+  justify-content: space-between; gap: 16px;
+  border-top: 1px solid rgba(163,173,183,.18);
+  padding-top: 24px;
+}
+.footer a { color: var(--steel); }
+.footer a:hover { color: var(--electric-blue); }
+
+/* ---------- Reveal ---------- */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .footer::before { animation: none; }
+}
+:focus-visible { outline: 3px solid var(--electric-blue); outline-offset: 3px; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<!-- ШАПКА -->
+<header class="header">
+  <div class="header__inner">
+    <a href="../index.html" class="logo" aria-label="НГТ — на главную">
+      <img src="/images/logo.png" alt="НГТ" class="logo__img" width="160" height="40">
+    </a>
+    <a href="../index.html#services" class="back-link">← Все услуги</a>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO УСЛУГИ -->
+<section class="service-hero">
+    <div class="service-hero__bg" aria-hidden="true">
+    <img src="../images//NGT-otklonitel.png" alt="" class="service-hero__img" width="1920" height="1080">
+    <div class="service-hero__overlay"></div>
+  </div>
+  <div class="container service-hero__inner">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="../index.html">Главная</a> / <a href="../index.html#services">Услуги</a> / <span>Механообработка и инжиниринг</span>
+    </nav>
+
+    <h1>Механообработка и инжиниринг</h1>
+    <p class="service-hero__lead">
+      Принимаем заказы сторонних предприятий: детали и сборочные единицы
+      по чертежам или образцам, единичные и серийные. Комплексная обработка
+      на обрабатывающих центрах с ЧПУ.
+    </p>
+
+    <div class="service-hero__actions">
+      <a href="#request" class="btn btn--primary">Отправить чертёж</a>
+      <a href="#capabilities" class="btn btn--outline">Возможности производства</a>
+    </div>
+
+    <div class="key-facts">
+      <div class="key-fact">
+        <div class="key-fact__num">±0,005 мм</div>
+        <div class="key-fact__label">точность обработки</div>
+      </div>
+      <div class="key-fact">
+        <div class="key-fact__num">Ø до 550 мм</div>
+        <div class="key-fact__label">диаметр деталей</div>
+      </div>
+      <div class="key-fact">
+        <div class="key-fact__num">до 2800 мм</div>
+        <div class="key-fact__label">длина в центрах</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- КОМПЛЕКСНАЯ ОБРАБОТКА -->
+<section class="section" id="capabilities">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Комплексная обработка</h2>
+      <p>Токарные и фрезерные операции на обрабатывающих центрах, заготовительные операции, резьбы и расточка — в одном производственном контуре.</p>
+    </div>
+
+    <div class="grid grid--3">
+
+      <article class="tech-card reveal">
+        <div class="tech-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 6l9-4 9 4-9 4-9-4zm0 6l9 4 9-4M3 18l9 4 9-4"/></svg>
+        </div>
+        <h3>Комплексная обработка</h3>
+        <p>Токарные и фрезерные операции на обрабатывающих центрах.</p>
+        <span class="tech-card__spec">±0,005 мм</span>
+      </article>
+
+      <article class="tech-card reveal">
+        <div class="tech-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>
+        </div>
+        <h3>Фрезерная обработка с ЧПУ</h3>
+        <p>Обрабатывающие центры с 4-й осью.</p>
+        <span class="tech-card__spec">Ход 1270×670×625 мм · 4-я ось Ø до 440 мм</span>
+      </article>
+
+      <article class="tech-card reveal">
+        <div class="tech-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 3a7 7 0 110 14 7 7 0 010-14z"/></svg>
+        </div>
+        <h3>Токарная обработка с ЧПУ</h3>
+        <p>Наружные и внутренние поверхности.</p>
+        <span class="tech-card__spec">Ø до 550 мм · длина до 2000 мм</span>
+      </article>
+
+      <article class="tech-card reveal">
+        <div class="tech-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 20h18M6 20V8l6-4 6 4v12"/></svg>
+        </div>
+        <h3>Длинномерные детали</h3>
+        <p>Обработка в центрах и в люнете.</p>
+        <span class="tech-card__spec">Длина до 2800 мм · люнет Ø до 245 мм</span>
+      </article>
+
+      <article class="tech-card reveal">
+        <div class="tech-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+        </div>
+        <h3>Заготовительные операции</h3>
+        <p>Ленточнопильная отрезка заготовок.</p>
+        <span class="tech-card__spec">Ø до 260 мм</span>
+      </article>
+
+      <article class="tech-card reveal">
+        <div class="tech-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M14 4l6 6-4 1-3-3 1-4zM3 21l9-9 3 3-9 9H3v-3z"/></svg>
+        </div>
+        <h3>Пазы и канавки</h3>
+        <p>Универсальное фрезерование.</p>
+        <span class="tech-card__spec">Стол 1300×280 мм</span>
+      </article>
+
+      <article class="tech-card reveal">
+        <div class="tech-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 4l3 6-3 6-3-6 3-6z"/></svg>
+        </div>
+        <h3>Нарезание резьб</h3>
+        <p>Замковые и трубные резьбы.</p>
+        <span class="tech-card__spec">Ø до 830 мм · патрон 340 мм</span>
+      </article>
+
+      <article class="tech-card reveal">
+        <div class="tech-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 20V4h4v16H4zm6 0V8h4v12h-4zm6 0v-6h4v6h-4z"/></svg>
+        </div>
+        <h3>Расточные работы</h3>
+        <p>Отверстия и внутренние поверхности с высокой чистотой обработки.</p>
+        <span class="tech-card__spec">Высокая чистота</span>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ДЛЯ ЗАКАЗЧИКОВ -->
+<section class="section section--navy" id="for-customers">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Для заказчиков механообработки</h2>
+      <p>Работаем по вашим чертежам и образцам — от единичных деталей до серийных заказов.</p>
+    </div>
+
+    <div class="grid grid--3">
+
+      <article class="adv-card reveal">
+        <div class="adv-card__num">01</div>
+        <h3>Работаем по вашим чертежам</h3>
+        <p>Детали и узлы по документации или образцу, единичные и серийные.</p>
+      </article>
+
+      <article class="adv-card reveal">
+        <div class="adv-card__num">02</div>
+        <h3>Быстрый старт</h3>
+        <p>Опытный образец от чертежа до отгрузки в течение месяца.</p>
+      </article>
+
+      <article class="adv-card reveal">
+        <div class="adv-card__num">03</div>
+        <h3>Производство уникальных изделий</h3>
+        <p>Разработка и изготовление технологической оснастки и нестандартного оборудования.</p>
+      </article>
+
+      <article class="adv-card reveal">
+        <div class="adv-card__num">04</div>
+        <h3>Размеры и точность</h3>
+        <p>Ø до 550 мм, длина до 2800 мм, точность до ±0,005 мм.</p>
+      </article>
+
+      <article class="adv-card reveal">
+        <div class="adv-card__num">05</div>
+        <h3>Обратный инжиниринг</h3>
+        <p>Документация по образцу, замена импортных деталей.</p>
+      </article>
+
+      <article class="adv-card reveal">
+        <div class="adv-card__num">06</div>
+        <h3>Мощность</h3>
+        <p>До 450 мотокомплектов в год, готовы к серийным заказам.</p>
+      </article>
+
+      <article class="adv-card reveal">
+        <div class="adv-card__num">07</div>
+        <h3>Контроль каждой детали</h3>
+        <p>Неразрушающий контроль 100% деталей, дефектоскопия до и после термообработки.</p>
+      </article>
+
+      <article class="adv-card reveal">
+        <div class="adv-card__num">08</div>
+        <h3>Технология на связи</h3>
+        <p>Прямой контакт с инженерами, средний стаж операторов — 12 лет.</p>
+      </article>
+
+      <article class="adv-card reveal">
+        <div class="adv-card__num">09</div>
+        <h3>Производство в Перми</h3>
+        <p>Короткая логистика, участие в промышленной кооперации края.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA + ФОРМА -->
+<section class="cta" id="request">
+  <div class="container">
+    <h2>Отправить чертёж на расчёт</h2>
+    <p>Пришлите документацию или опишите задачу — инженер свяжется с вами и предложит решение.</p>
+
+    <div class="form-wrap">
+      <form class="form" novalidate>
+        <div class="field">
+          <label for="name">Имя</label>
+          <input id="name" name="name" type="text" required autocomplete="name" placeholder="Ваше имя">
+        </div>
+        <div class="field">
+          <label for="company">Компания</label>
+          <input id="company" name="company" type="text" autocomplete="organization" placeholder="Название организации">
+        </div>
+        <div class="field">
+          <label for="phone">Телефон</label>
+          <input id="phone" name="phone" type="tel" required autocomplete="tel" placeholder="+7 (___) ___-__-__">
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@company.ru">
+        </div>
+        <div class="field">
+          <label for="message">Задача</label>
+          <textarea id="message" name="message" placeholder="Опишите деталь, материал, количество, сроки"></textarea>
+        </div>
+        <div class="field">
+          <label for="file">Чертёж (PDF, DWG, STEP — до 20 МБ)</label>
+          <label class="form__file" for="file">Выбрать файл</label>
+          <input id="file" name="file" type="file" accept=".pdf,.dwg,.dxf,.step,.stp,.igs,.iges" hidden>
+        </div>
+        <button type="submit" class="btn btn--primary">Отправить заявку</button>
+        <p class="form__note">Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ФУТЕР -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__bottom">
+      <span>© 2026 ЗАО «НГТ». Инженерия возможностей.</span>
+      <a href="../index.html">На главную</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* Reveal */
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(el => io.observe(el));
+  } else {
+    reveals.forEach(el => el.classList.add('is-visible'));
+  }
+
+  /* Имя выбранного файла */
+  const fileInput = document.getElementById('file');
+  const fileLabel = document.querySelector('.form__file');
+  if (fileInput && fileLabel) {
+    fileInput.addEventListener('change', () => {
+      fileLabel.textContent = fileInput.files[0]
+        ? fileInput.files[0].name
+        : 'Выбрать файл';
+    });
+  }
+
+  /* Форма (заглушка) */
+  const form = document.querySelector('.form');
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Спасибо! Заявка отправлена (демо).');
+      form.reset();
+      if (fileLabel) fileLabel.textContent = 'Выбрать файл';
+    });
+  }
+})();
+</script>
+</body>
+</html>

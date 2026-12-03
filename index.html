@@ -457,7 +457,7 @@ img { max-width: 100%; display: block; }
   transform: rotate(20deg);
 }
 
-.hero__inner { position: relative; z-index: 1; max-width: 760px; }
+.hero__inner { position: relative; z-index: 1; max-width: var(--container); }
 .hero__eyebrow {
   display: inline-block;
   font-family: var(--font-head);
@@ -584,17 +584,6 @@ img { max-width: 100%; display: block; }
   transition: background .25s, border-color .25s;
 }
 .service:hover { background: rgba(0,102,204,.12); border-color: var(--tech-blue); }
-.service__icon {
-  width: 48px; height: 48px;
-  border-radius: 10px;
-  margin-bottom: 20px;
-  background: linear-gradient(135deg, var(--tech-blue), var(--electric-blue));
-  display: grid;
-  place-items: center;
-  color: var(--white);
-  font-family: var(--font-head);
-  font-weight: 800;
-}
 .service h3 { color: var(--white); margin-bottom: 8px; }
 .service p { color: var(--steel); font-size: .95rem; margin: 0; }
 
@@ -954,7 +943,6 @@ img { max-width: 100%; display: block; }
   <div class="header__inner">
     <a href="#hero" class="logo" aria-label="НГТ — на главную">
       <img src="images\logo.png" alt="НГТ" class="logo__img" width="160" height="40">
-      </span>
     </a>
 
     <nav class="nav" aria-label="Основная навигация">
@@ -1029,7 +1017,7 @@ img { max-width: 100%; display: block; }
     <button class="hero__dot"           role="tab" aria-selected="false" aria-label="Слайд 4" data-index="3"></button>
   </div>
 
-  <div class="hero__scroll" aria-hidden="true">Скролл</div>
+  <div class="hero__scroll" aria-hidden="true"></div>
 </section>
 
 <!-- ============================================================
@@ -1047,7 +1035,6 @@ img { max-width: 100%; display: block; }
         <div class="card__media" aria-hidden="true"></div>
         <div class="card__body">
           <h3>Винтовые забойные двигатели</h3>
-          <p>Высокоэффективные ВЗД для бурения в сложных горно-геологических условиях.</p>
           <a href="#" class="card__link">Подробнее</a>
         </div>
       </article>
@@ -1055,8 +1042,7 @@ img { max-width: 100%; display: block; }
       <article class="card reveal">
         <div class="card__media" aria-hidden="true"></div>
         <div class="card__body">
-          <h3>Телеметрические системы</h3>
-          <p>Контроль параметров бурения в реальном времени и передача данных на поверхность.</p>
+          <h3>Турбобуры</h3>
           <a href="#" class="card__link">Подробнее</a>
         </div>
       </article>
@@ -1064,8 +1050,7 @@ img { max-width: 100%; display: block; }
       <article class="card reveal">
         <div class="card__media" aria-hidden="true"></div>
         <div class="card__body">
-          <h3>Буровые долота</h3>
-          <p>Долота для различных типов пород с оптимизированной геометрией вооружения.</p>
+          <h3>Шпиндельные секции</h3>
           <a href="#" class="card__link">Подробнее</a>
         </div>
       </article>
@@ -1073,8 +1058,7 @@ img { max-width: 100%; display: block; }
       <article class="card reveal">
         <div class="card__media" aria-hidden="true"></div>
         <div class="card__body">
-          <h3>Гидравлические инструменты</h3>
-          <p>Надёжные гидравлические системы для сопровождения буровых операций.</p>
+          <h3>Компоненты и запасные части</h3>
           <a href="#" class="card__link">Подробнее</a>
         </div>
       </article>
@@ -1082,8 +1066,7 @@ img { max-width: 100%; display: block; }
       <article class="card reveal">
         <div class="card__media" aria-hidden="true"></div>
         <div class="card__body">
-          <h3>Компоновки низа бурильной колонны</h3>
-          <p>КНБК, адаптированные под задачи конкретного месторождения.</p>
+          <h3>Оборудование для ОРЭ</h3>
           <a href="#" class="card__link">Подробнее</a>
         </div>
       </article>
@@ -1091,8 +1074,7 @@ img { max-width: 100%; display: block; }
       <article class="card reveal">
         <div class="card__media" aria-hidden="true"></div>
         <div class="card__body">
-          <h3>Запасные части и расходники</h3>
-          <p>Оригинальные комплектующие для обслуживания и ремонта оборудования.</p>
+          <h3>Инструмент для бурения вертикальных скважин</h3>
           <a href="#" class="card__link">Подробнее</a>
         </div>
       </article>
@@ -1112,40 +1094,20 @@ img { max-width: 100%; display: block; }
 
     <div class="grid grid--3">
       <article class="service reveal">
-        <div class="service__icon" aria-hidden="true">01</div>
-        <h3>Аренда оборудования</h3>
-        <p>Гибкие условия аренды бурового инструмента и систем телеметрии.</p>
-      </article>
-
-      <article class="service reveal">
-        <div class="service__icon" aria-hidden="true">02</div>
-        <h3>Сервисное обслуживание</h3>
-        <p>Плановое и внеплановое обслуживание на производственных площадках.</p>
-      </article>
-
-      <article class="service reveal">
-        <div class="service__icon" aria-hidden="true">03</div>
+        <div class="service__icon" aria-hidden="true"></div>
         <h3>Инженерное сопровождение</h3>
-        <p>Техническая поддержка и консультации на всех этапах проекта.</p>
       </article>
 
-      <article class="service reveal">
-        <div class="service__icon" aria-hidden="true">04</div>
-        <h3>Ремонт и восстановление</h3>
-        <p>Восстановление работоспособности оборудования с гарантией качества.</p>
-      </article>
+      <a href="services/machining.html" class="service reveal" style="text-decoration:none;">
+        <div class="service__icon" aria-hidden="true"></div>
+        <h3>Механообработка и инжиниринг</h3>
+      </a>
 
       <article class="service reveal">
-        <div class="service__icon" aria-hidden="true">05</div>
-        <h3>Обучение персонала</h3>
-        <p>Программы обучения работе с оборудованием и системам контроля.</p>
+        <div class="service__icon" aria-hidden="true"></div>
+        <h3>Промышленная химочистка</h3>
       </article>
 
-      <article class="service reveal">
-        <div class="service__icon" aria-hidden="true">06</div>
-        <h3>Технический аудит</h3>
-        <p>Оценка состояния оборудования и рекомендации по оптимизации.</p>
-      </article>
     </div>
   </div>
 </section>
@@ -1427,7 +1389,6 @@ img { max-width: 100%; display: block; }
     const y = window.scrollY;
     header.classList.toggle('is-scrolled', y > 40);
     toTop.classList.toggle('is-visible', y > 600);
-    highlightNav();
   }
 
   /* ---------- Теперь можно вызывать ---------- */
